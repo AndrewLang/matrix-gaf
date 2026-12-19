@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Matrix-GAF M0 GPU surface spike</title>
+    <style>
+      html, body { margin: 0; min-height: 100%; background: #080c14; }
+      body { display: grid; place-items: center; }
+      canvas { width: min(900px, 100vw); height: min(600px, 67vw); }
+      pre { color: #ffb4a2; font: 14px/1.5 monospace; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <canvas id="matrix-gaf-canvas" width="900" height="600"></canvas>
+      <pre id="status" aria-live="polite">Starting Matrix-GAF GPU surface spike…</pre>
+    </main>
+    <script type="module">
+      import init from "./pkg/gaf_m0_render.js";
+      init().catch((error) => {
+        document.querySelector("#status").textContent = `WGPU startup failed: ${error}`;
+      });
+    </script>
+  </body>
+</html>

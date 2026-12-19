@@ -1,0 +1,10 @@
+[package]
+name = "gaf-platform"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+gaf-core.workspace = true
+
+[lints]
+workspace = true

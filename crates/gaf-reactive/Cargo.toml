@@ -1,0 +1,10 @@
+[package]
+name = "gaf-reactive"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+gaf-core.workspace = true
+
+[lints]
+workspace = true
