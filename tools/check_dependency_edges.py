@@ -9,11 +9,13 @@ import sys
 ALLOWED_INTERNAL_DEPENDENCIES = {
     "gaf-core": set(),
     "gaf-di": {"gaf-core"},
+    "gaf-diagnostics": {"gaf-core"},
     "gaf-graphics": {"gaf-core"},
     "gaf-m0-render": set(),
     "gaf-macros": set(),
     "gaf-platform": {"gaf-core"},
     "gaf-reactive": {"gaf-core"},
+    "gaf-runtime": {"gaf-core", "gaf-di", "gaf-diagnostics"},
 }
 
 

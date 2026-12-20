@@ -447,6 +447,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "gaf-diagnostics"
+version = "0.1.0"
+dependencies = [
+ "gaf-core",
+]
+
+[[package]]
 name = "gaf-graphics"
 version = "0.1.0"
 dependencies = [
@@ -485,6 +492,15 @@ name = "gaf-reactive"
 version = "0.1.0"
 dependencies = [
  "gaf-core",
+]
+
+[[package]]
+name = "gaf-runtime"
+version = "0.1.0"
+dependencies = [
+ "gaf-core",
+ "gaf-di",
+ "gaf-diagnostics",
 ]
 
 [[package]]

@@ -3,10 +3,12 @@ resolver = "2"
 members = [
     "crates/gaf-core",
     "crates/gaf-di",
+    "crates/gaf-diagnostics",
     "crates/gaf-graphics",
     "crates/gaf-macros",
     "crates/gaf-platform",
     "crates/gaf-reactive",
+    "crates/gaf-runtime",
     "examples/m0-render",
 ]
 
@@ -17,10 +19,12 @@ version = "0.1.0"
 [workspace.dependencies]
 gaf-core = { path = "crates/gaf-core" }
 gaf-di = { path = "crates/gaf-di" }
+gaf-diagnostics = { path = "crates/gaf-diagnostics" }
 gaf-graphics = { path = "crates/gaf-graphics" }
 gaf-macros = { path = "crates/gaf-macros" }
 gaf-platform = { path = "crates/gaf-platform" }
 gaf-reactive = { path = "crates/gaf-reactive" }
+gaf-runtime = { path = "crates/gaf-runtime" }
 syn = { version = "2", features = ["full"] }
 quote = "1"
 wgpu = "29.0.0"

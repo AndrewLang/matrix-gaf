@@ -1,0 +1,12 @@
+[package]
+name = "gaf-runtime"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+gaf-core.workspace = true
+gaf-di.workspace = true
+gaf-diagnostics.workspace = true
+
+[lints]
+workspace = true

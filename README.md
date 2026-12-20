@@ -7,11 +7,13 @@ criteria are defined in
 
 ## Current implementation
 
-The workspace is at the M0 foundation stage. It contains portable core,
-dependency-injection, graphics, macro-prototype, platform, and reactive crates.
+The workspace is at the beginning of M1. It contains portable core,
+dependency-injection, diagnostics, graphics, macro-prototype, platform,
+reactive, and minimal headless runtime crates.
 The [M0 surface spike](examples/m0-render/README.md) validates wgpu and winit
 for an initial native Windows and browser canvas path; production provider
-crates have not yet been implemented.
+crates have not yet been implemented. M1's shared desktop/browser Hello app
+is not yet available.
 
 ## Validate the workspace
 

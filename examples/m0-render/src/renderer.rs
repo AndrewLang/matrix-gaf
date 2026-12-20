@@ -1,5 +1,4 @@
-use std::error::Error;
-use std::fmt;
+use crate::render_error::RenderError;
 
 const SAMPLE_SHADER: &str = r#"
 struct VertexOutput {
@@ -92,18 +91,6 @@ fn fs_main(input: VertexOutput) -> @location(0) vec4<f32> {
     return vec4<f32>(input.color, 1.0);
 }
 "#;
-
-/// A GPU initialization or rendering failure.
-#[derive(Debug)]
-pub struct RenderError(String);
-
-impl fmt::Display for RenderError {
-    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        formatter.write_str(&self.0)
-    }
-}
-
-impl Error for RenderError {}
 
 /// Owns the WGPU surface, device, and sample pipeline for the M0 spike.
 pub struct GpuRenderer {

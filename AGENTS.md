@@ -23,6 +23,8 @@ implementation sequencing.
 Use an OOP-inspired model consistently, while respecting Rust idioms:
 
 - Model domain concepts as named `struct` types with a focused responsibility.
+- Prefer one primary struct or trait per file; keep tightly related private
+  supporting types together when separating them would reduce clarity.
 - Use `impl` blocks to define the public behavior and lifecycle of a type.
 - Put behavior on types instead of scattering it across large utility modules.
 - Use traits for stable interfaces, dependency injection, providers, and
@@ -55,7 +57,7 @@ Prefer this shape:
 
 ```rust
 pub trait PhotoLibrary {
-    // Provider contract.
+    fn photo_count(&self) -> usize;
 }
 
 pub struct PhotoBrowser {
@@ -67,8 +69,8 @@ impl PhotoBrowser {
         Self { library }
     }
 
-    pub async fn refresh(&mut self) {
-        // Implement through an object-owned operation.
+    pub fn photo_count(&self) -> usize {
+        self.library.photo_count()
     }
 }
 ```
@@ -111,6 +113,8 @@ Create or split crate boundaries only when:
 
 ## Public APIs and code quality
 
+- Do not add code comments, including crate-level or private-item documentation.
+  Keep required public API rustdoc and safety comments concise.
 - Keep public API changes minimal and reviewed.
 - Add rustdoc to public types, traits, methods, and error conditions.
 - Use stable identifiers and typed descriptors rather than per-frame string
@@ -150,6 +154,9 @@ Create or split crate boundaries only when:
 - Use weak ViewModel registries where instance lifetime must not retain objects.
 
 ## Testing requirements
+
+Keep test implementations in separate files, not inline in production source
+files. Use integration tests or separate test modules as appropriate.
 
 Each behavior-changing crate task should include the smallest relevant tests:
 
